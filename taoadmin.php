@@ -1,17 +1,17 @@
 <?php
 require 'connect.php';
 
-// Cài đặt thông tin tài khoản Admin mặc định
-$mand = 'ADMIN' . time(); // Mã người dùng
-$username = 'admin'; // Tên đăng nhập
-$password = '123456'; // Mật khẩu
-$matKhauMaHoa = password_hash($password, PASSWORD_DEFAULT); // Mã hóa mật khẩu
+
+$mand = 'ADMIN' . time();
+$username = 'admin'; 
+$password = '123456';
+$matKhauMaHoa = password_hash($password, PASSWORD_DEFAULT); 
 $email = 'admin@tintuc.com';
-$hoten = 'Sếp Tổng';
+$hoten = 'Giám Đốc Tân';
 $vaitro = 'QuanTriVien';
 
 try {
-    // Thêm trực tiếp vào cơ sở dữ liệu
+    
     $sql = "INSERT INTO NguoiDung (MaND, TenDN, MatKhau, Email, HoTen, VaiTro) 
             VALUES (?, ?, ?, ?, ?, ?)";
     $stmt = $pdo->prepare($sql);

@@ -2,7 +2,7 @@
 session_start();
 require 'connect.php';
 
-// Chỉ cho phép Quản trị viên (Admin) truy cập
+
 if (!isset($_SESSION['MaND']) || $_SESSION['VaiTro'] != 'QuanTriVien') {
     header("Location: admin.php");
     exit();
@@ -10,7 +10,7 @@ if (!isset($_SESSION['MaND']) || $_SESSION['VaiTro'] != 'QuanTriVien') {
 
 $thongBao = '';
 
-// 1. XỬ LÝ CẬP NHẬT VAI TRÒ (PHÂN QUYỀN)
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['capnhat_vaitro'])) {
     $maND_Sua = $_POST['mand'];
     $vaiTroMoi = $_POST['vaitro'];
@@ -25,11 +25,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['capnhat_vaitro'])) {
     }
 }
 
-// 2. XỬ LÝ XÓA TÀI KHOẢN
+
 if (isset($_GET['action']) && $_GET['action'] == 'xoa' && isset($_GET['id'])) {
     $maND_Xoa = $_GET['id'];
     
-    // Không cho phép tự xóa tài khoản của chính mình đang đăng nhập
     if ($maND_Xoa == $_SESSION['MaND']) {
         $thongBao = "<div class='alert alert-danger'>Anh không thể tự xóa tài khoản của chính mình đang đăng nhập!</div>";
     } else {
@@ -45,7 +44,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'xoa' && isset($_GET['id'])) {
     }
 }
 
-// 3. LẤY DANH SÁCH TẤT CẢ NGƯỜI DÙNG
+
 $sql = "SELECT * FROM NguoiDung ORDER BY NgayTao DESC";
 $stmt = $pdo->query($sql);
 $danhSachND = $stmt->fetchAll();

@@ -2,18 +2,17 @@
 session_start();
 require 'connect.php';
 
-// 1. Lấy danh sách chuyên mục từ Database
+
 $sqlCM = "SELECT * FROM ChuyenMuc";
 $stmtCM = $pdo->query($sqlCM);
 $danhSachCM = $stmtCM->fetchAll();
 
-// =================== XỬ LÝ PHÂN TRANG ===================
-$limit = 6; // 6 bài viết/trang (3 bài dọc + 3 bài ngang)
+$limit = 6;
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 if ($page < 1) $page = 1;
 $offset = ($page - 1) * $limit;
 
-// 2. Lấy danh sách bài viết
+
 if (isset($_GET['macm'])) {
     $maCM = $_GET['macm'];
     
@@ -60,7 +59,7 @@ $totalPages = ceil($totalRecords / $limit);
             overflow-x: hidden;
         }
 
-        /* TẦNG 1: HEADER TRÊN (NỀN TRẮNG) */
+        
         .header-top {
             background-color: #ffffff;
             border-bottom: 1px solid #e5e5e5;
@@ -77,7 +76,7 @@ $totalPages = ceil($totalRecords / $limit);
             padding-right: 15px;
         }
 
-        /* CSS LOGO STYLING PHONG CÁCH CAFEBIZ */
+        
         .brand-logo {
             display: inline-flex;
             flex-direction: column;
@@ -155,7 +154,6 @@ $totalPages = ceil($totalRecords / $limit);
             color: #fff !important;
         }
 
-        /* CSS bài viết Timeline dọc */
         .news-timeline {
             border-left: 2px solid #eaeaea; 
             padding-left: 30px;
@@ -233,12 +231,12 @@ $totalPages = ceil($totalRecords / $limit);
 </head>
 <body class="bg-white">
 
-    <!-- ==================== HEADER 2 TẦNG ==================== -->
+   
     <header class="sticky-top">
-        <!-- TẦNG 1: LOGO STYLING CAFEBIZ + TÌM KIẾM + NÚT MENU TÀI KHOẢN -->
+     
         <div class="header-top">
             <div class="container d-flex align-items-center justify-content-between">
-                <!-- Logo bên trái phong cách CafeBiz -->
+               
                 <a href="index.php" class="brand-logo">
                     <div class="brand-main">
                         <span class="brand-c">T</span><span class="brand-text-red">an</span><span class="brand-text-dark">Tu</span>
@@ -246,14 +244,14 @@ $totalPages = ceil($totalRecords / $limit);
                     <div class="brand-sub">Tin Tức</div>
                 </a>
                 
-                <!-- Cụm Tìm kiếm & Menu tài khoản bên phải -->
+              
                 <div class="d-flex align-items-center gap-3">
                     <form class="d-flex" action="timkiem.php" method="GET">
                         <input class="form-control form-control-sm search-input-pill" type="search" name="tukhoa" placeholder="Nhập tin tức cần tìm..." required>
                         <button class="btn btn-outline-success btn-sm search-btn-pill" type="submit">🔍</button>
                     </form>
                     
-                    <!-- MENU SỔ XUỐNG DẠNG 3 GẠCH (DROPDOWN) -->
+                   
                     <div class="dropdown">
                         <button class="btn btn-outline-secondary btn-sm dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <span class="fs-5 lh-1">☰</span>
@@ -289,7 +287,7 @@ $totalPages = ceil($totalRecords / $limit);
             </div>
         </div>
 
-        <!-- TẦNG 2: THANH MENU CHUYÊN MỤC (Dàn vừa khít 100%) -->
+       
         <nav class="header-menu-bar">
             <div class="container">
                 <ul class="category-nav">
@@ -309,7 +307,7 @@ $totalPages = ceil($totalRecords / $limit);
         </nav>
     </header>
 
-    <!-- Nội dung chính -->
+ 
     <div class="container mt-4 mb-5">
         <div class="row">
             <div class="col-lg-9 col-md-10 mx-auto mx-lg-0">
@@ -332,12 +330,10 @@ $totalPages = ceil($totalRecords / $limit);
                         }
                     ?>
                         
-                        <!-- MỞ BLOCK 3 BÀI DỌC -->
+                       
                         <?php if ($chuKy == 0): ?>
                             <div class="news-timeline">
                         <?php endif; ?>
-
-                        <!-- GIAO DIỆN BÀI DỌC (Bài 1, 2, 3) -->
                         <?php if ($chuKy < 3): ?>
                             <div class="news-item">
                                 <div class="news-dot"></div>
@@ -361,17 +357,17 @@ $totalPages = ceil($totalRecords / $limit);
                             </div>
                         <?php endif; ?>
 
-                        <!-- ĐÓNG BLOCK 3 BÀI DỌC -->
+                
                         <?php if ($chuKy == 2 || ($chuKy < 3 && $i == $total - 1)): ?>
                             </div> 
                         <?php endif; ?>
 
-                        <!-- MỞ BLOCK 3 BÀI NGANG -->
+                     
                         <?php if ($chuKy == 3): ?>
                             <div class="row mt-4 mb-5 pb-4 border-bottom">
                         <?php endif; ?>
 
-                        <!-- GIAO DIỆN BÀI NGANG (Bài 4, 5, 6) -->
+                       
                         <?php if ($chuKy >= 3): ?>
                             <div class="col-md-4 col-sm-6 mb-4">
                                 <a href="chitiet.php?id=<?= $baiViet['MaBV'] ?>">
@@ -385,14 +381,14 @@ $totalPages = ceil($totalRecords / $limit);
                             </div>
                         <?php endif; ?>
 
-                        <!-- ĐÓNG BLOCK 3 BÀI NGANG -->
+                       
                         <?php if ($chuKy == 5 || ($chuKy >= 3 && $i == $total - 1)): ?>
                             </div>
                         <?php endif; ?>
 
                     <?php endfor; ?>
 
-                    <!-- THANH PHÂN TRANG -->
+                   
                     <?php if ($totalPages > 1): ?>
                         <div class="custom-pagination">
                             <?php 

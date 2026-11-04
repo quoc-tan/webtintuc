@@ -2,7 +2,7 @@
 session_start();
 require 'connect.php';
 
-// 1. Lấy danh sách chuyên mục từ Database cho Header
+
 $sqlCM = "SELECT * FROM ChuyenMuc";
 $stmtCM = $pdo->query($sqlCM);
 $danhSachCM = $stmtCM->fetchAll();
@@ -16,7 +16,7 @@ $maBV = $_GET['id'];
 $maND = $_SESSION['MaND'] ?? null;
 $thongBao = "";
 
-// 2. Tăng lượt xem & lấy chi tiết bài viết
+
 $pdo->prepare("UPDATE BaiViet SET LuotXem = LuotXem + 1 WHERE MaBV = :mabv")->execute(['mabv' => $maBV]);
 
 $stmt = $pdo->prepare("SELECT bv.*, cm.TenCM, nd.HoTen AS TacGia 
@@ -31,7 +31,7 @@ if (!$baiViet) {
     die("<div class='container mt-5 alert alert-danger'>Bài viết không tồn tại! <a href='index.php'>Về trang chủ</a></div>");
 }
 
-// 3. Xử lý Lưu / Bỏ lưu bài viết vào bảng YeuThich
+
 if (isset($_GET['action']) && $maND) {
     if ($_GET['action'] == 'luu') {
         try {
@@ -48,7 +48,7 @@ if (isset($_GET['action']) && $maND) {
     }
 }
 
-// 4. Kiểm tra bài viết đã được người dùng này lưu chưa
+
 $daLuu = false;
 if ($maND) {
     $stmtCheck = $pdo->prepare("SELECT * FROM YeuThich WHERE MaND = :mand AND MaBV = :mabv");
@@ -58,7 +58,7 @@ if ($maND) {
     }
 }
 
-// 5. Xử lý gửi bình luận
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_binhluan']) && $maND) {
     $noiDung = trim($_POST['noidung']);
     if (!empty($noiDung)) {
@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_binhluan']) && $ma
     }
 }
 
-// 6. Lấy danh sách bình luận
+
 $stmtDSBL = $pdo->prepare("SELECT bl.*, nd.HoTen FROM BinhLuan bl JOIN NguoiDung nd ON bl.MaND = nd.MaND WHERE bl.MaBV = :mabv ORDER BY bl.NgayTao DESC");
 $stmtDSBL->execute(['mabv' => $maBV]);
 $danhSachBL = $stmtDSBL->fetchAll();
@@ -92,7 +92,7 @@ $danhSachBL = $stmtDSBL->fetchAll();
             overflow-x: hidden;
         }
 
-        /* TẦNG 1: HEADER TRÊN (NỀN TRẮNG) */
+        
         .header-top {
             background-color: #ffffff;
             border-bottom: 1px solid #e5e5e5;
@@ -109,7 +109,7 @@ $danhSachBL = $stmtDSBL->fetchAll();
             padding-right: 15px;
         }
 
-        /* CSS LOGO STYLING PHONG CÁCH CAFEBIZ */
+  
         .brand-logo {
             display: inline-flex;
             flex-direction: column;
@@ -154,7 +154,7 @@ $danhSachBL = $stmtDSBL->fetchAll();
             margin-top: 3px;
         }
 
-        /* TẦNG 2: MENU CHUYÊN MỤC (NỀN XANH LÁ) */
+       
         .header-menu-bar {
             background-color: #89259f;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -186,12 +186,13 @@ $danhSachBL = $stmtDSBL->fetchAll();
 </head>
 <body class="bg-light">
 
-    <!-- ==================== HEADER 2 TẦNG ĐỒNG BỘ ==================== -->
+   
     <header class="sticky-top">
-        <!-- TẦNG 1: LOGO STYLING CAFEBIZ + TÌM KIẾM + NÚT MENU TÀI KHOẢN -->
+      
         <div class="header-top">
             <div class="container d-flex align-items-center justify-content-between">
-                <!-- Logo bên trái phong cách CafeBiz -->
+                
+            
                 <a href="index.php" class="brand-logo">
                     <div class="brand-main">
                         <span class="brand-c">T</span><span class="brand-text-red">an</span><span class="brand-text-dark">Tu</span>
@@ -199,14 +200,14 @@ $danhSachBL = $stmtDSBL->fetchAll();
                     <div class="brand-sub">Tin Tức</div>
                 </a>
                 
-                <!-- Cụm Tìm kiếm & Menu tài khoản bên phải -->
+             
                 <div class="d-flex align-items-center gap-3">
                     <form class="d-flex" action="timkiem.php" method="GET">
                         <input class="form-control form-control-sm search-input-pill" type="search" name="tukhoa" placeholder="Nhập tin tức cần tìm..." required>
                         <button class="btn btn-outline-success btn-sm search-btn-pill" type="submit">🔍</button>
                     </form>
                     
-                    <!-- MENU SỔ XUỐNG DẠNG 3 GẠCH (DROPDOWN) -->
+                
                     <div class="dropdown">
                         <button class="btn btn-outline-secondary btn-sm dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <span class="fs-5 lh-1">☰</span>
@@ -242,7 +243,7 @@ $danhSachBL = $stmtDSBL->fetchAll();
             </div>
         </div>
 
-        <!-- TẦNG 2: THANH MENU CHUYÊN MỤC -->
+       
         <nav class="header-menu-bar">
             <div class="container">
                 <ul class="category-nav">
@@ -262,7 +263,6 @@ $danhSachBL = $stmtDSBL->fetchAll();
         </nav>
     </header>
 
-    <!-- NỘI DUNG CHI TIẾT BÀI VIẾT -->
     <div class="container my-4" style="max-width: 900px;">
         <?= $thongBao ?>
 
@@ -310,7 +310,7 @@ $danhSachBL = $stmtDSBL->fetchAll();
             </div>
         </div>
 
-        <!-- KHU VỰC BÌNH LUẬN -->
+      
         <div class="card shadow-sm p-4">
             <h4 class="fw-bold mb-3">💬 Bình luận độc giả</h4>
 

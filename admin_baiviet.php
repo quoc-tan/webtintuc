@@ -2,7 +2,7 @@
 session_start();
 require 'connect.php';
 
-// Kiểm tra quyền Admin hoặc Biên tập viên
+
 if (!isset($_SESSION['MaND']) || !in_array($_SESSION['VaiTro'], ['QuanTriVien', 'BienTapVien'])) {
     header("Location: index.php");
     exit();
@@ -12,18 +12,19 @@ $maND = $_SESSION['MaND'];
 $vaiTro = $_SESSION['VaiTro'];
 $thongBao = "";
 
-// 1. LẤY DANH SÁCH CHUYÊN MỤC CHO DROPDOWN FORM
+
 $stmtCM = $pdo->query("SELECT * FROM ChuyenMuc");
 $danhSachCM = $stmtCM->fetchAll();
 
-// 2. XỬ LÝ DUYỆT BÀI VIẾT (CHỈ QUẢN TRỊ VIÊN MỚI ĐƯỢC DUYỆT)
+
+
 if (isset($_GET['action']) && $_GET['action'] == 'duyet' && isset($_GET['id'])) {
     if ($vaiTro === 'QuanTriVien') {
         $idDuyet = $_GET['id'];
         $stmtUpdate = $pdo->prepare("UPDATE BaiViet SET TrangThai = 'DaDang' WHERE MaBV = :mabv");
         $stmtUpdate->execute(['mabv' => $idDuyet]);
     }
-    // Giữ lại từ khóa tìm kiếm nếu đang lọc
+ 
     $redirectUrl = "admin_baiviet.php";
     if (isset($_GET['tukhoa']) && !empty($_GET['tukhoa'])) {
         $redirectUrl .= "?tukhoa=" . urlencode($_GET['tukhoa']);
@@ -32,7 +33,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'duyet' && isset($_GET['id'])) 
     exit();
 }
 
-// 3. XỬ LÝ TÌM KIẾM BÀI VIẾT (ĐÃ SỬA LỖI HY093)
+
 $tuKhoa = isset($_GET['tukhoa']) ? trim($_GET['tukhoa']) : '';
 
 if ($tuKhoa !== '') {
@@ -59,7 +60,8 @@ if ($tuKhoa !== '') {
 }
 $danhSachBaiViet = $stmt->fetchAll();
 
-// 4. XỬ LÝ ĐĂNG BÀI VIẾT MỚI
+
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_dangbai'])) {
     $tieuDe = trim($_POST['tieude']);
     $maCM = $_POST['macm'];
@@ -68,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_dangbai'])) {
     
     $trangThai = ($vaiTro == 'QuanTriVien') ? 'DaDang' : 'ChoDuyet';
 
-    // Xử lý Upload Ảnh
+   
     $hinhAnh = "";
     if (isset($_FILES['hinhanh']) && $_FILES['hinhanh']['error'] == 0) {
         $targetDir = "upload/";
@@ -105,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_dangbai'])) {
     }
 }
 
-// 5. XỬ LÝ XÓA BÀI VIẾT
+
 if (isset($_GET['action']) && $_GET['action'] == 'xoa' && isset($_GET['id'])) {
     $idXoa = $_GET['id'];
     $stmtXoa = $pdo->prepare("DELETE FROM BaiViet WHERE MaBV = :mabv");
@@ -144,17 +146,17 @@ if (isset($_GET['action']) && $_GET['action'] == 'xoa' && isset($_GET['id'])) {
     <div class="container-fluid px-4 my-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h3 class="fw-bold text-primary">📝 QUẢN LÝ BÀI VIẾT</h3>
-            <span class="badge bg-secondary fs-6">Quyền: <?= $vaiTro == 'QuanTriVien' ? 'Quản Trị Viên (Toàn quyền)' : 'Biên Tập Viên' ?></span>
+            <span class="badge bg-secondary fs-6">Quyền: <?= $vaiTro == 'QuanTriVien' ? 'Quản Trị Viên ' : 'Biên Tập Viên' ?></span>
         </div>
 
         <?= $thongBao ?>
 
         <div class="row g-4">
-            <!-- CỘT BÊN TRÁI: FORM ĐĂNG BÀI -->
+           
             <div class="col-lg-4">
                 <div class="card shadow-sm border-0">
                     <div class="card-header bg-success text-white fw-bold">
-                        Đăng Bài Viết Mới
+                      
                     </div>
                     <div class="card-body">
                         <form action="admin_baiviet.php" method="POST" enctype="multipart/form-data">
@@ -196,7 +198,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'xoa' && isset($_GET['id'])) {
                 </div>
             </div>
 
-            <!-- CỘT BÊN PHẢI: DANH SÁCH BÀI VIẾT -->
+            
             <div class="col-lg-8">
                 <div class="card shadow-sm border-0">
                     <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-2">
@@ -243,7 +245,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'xoa' && isset($_GET['id'])) {
                                                     <?php endif; ?>
                                                 </td>
                                                 <td>
-                                                    <!-- CHỈ QUẢN TRỊ VIÊN MỚI THẤY NÚT DUYỆT BÀI -->
+                                                  
                                                     <?php if ($vaiTro === 'QuanTriVien' && $bv['TrangThai'] == 'ChoDuyet'): ?>
                                                         <a href="admin_baiviet.php?action=duyet&id=<?= $bv['MaBV'] ?><?= $tuKhoa !== '' ? '&tukhoa=' . urlencode($tuKhoa) : '' ?>" class="btn btn-success btn-sm fw-bold me-1" title="Duyệt bài đăng">✓ Duyệt</a>
                                                     <?php endif; ?>

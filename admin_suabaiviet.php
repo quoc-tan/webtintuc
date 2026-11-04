@@ -2,7 +2,7 @@
 session_start();
 require 'connect.php';
 
-// Kiểm tra quyền truy cập (Admin hoặc Biên tập viên)
+
 if (!isset($_SESSION['MaND']) || ($_SESSION['VaiTro'] != 'QuanTriVien' && $_SESSION['VaiTro'] != 'BienTapVien')) {
     header("Location: index.php");
     exit();
@@ -19,13 +19,12 @@ if (!isset($_GET['id'])) {
 
 $maBV = $_GET['id'];
 
-// LẤY THÔNG TIN BÀI VIẾT KÈM THEO KIỂM TRA QUYỀN
 if ($vaiTro == 'QuanTriVien') {
-    // Admin sửa được bất kỳ bài nào
+   
     $stmt = $pdo->prepare("SELECT * FROM BaiViet WHERE MaBV = :mabv");
     $stmt->execute(['mabv' => $maBV]);
 } else {
-    // Biên tập viên CHỈ sửa được bài do chính mình viết
+   
     $stmt = $pdo->prepare("SELECT * FROM BaiViet WHERE MaBV = :mabv AND MaND = :mand");
     $stmt->execute(['mabv' => $maBV, 'mand' => $maND]);
 }
@@ -39,11 +38,11 @@ if (!$baiViet) {
          </div>");
 }
 
-// LẤY DANH SÁCH CHUYÊN MỤC
+
 $stmtCM = $pdo->query("SELECT * FROM ChuyenMuc ORDER BY TenCM ASC");
 $danhSachCM = $stmtCM->fetchAll();
 
-// XỬ LÝ CẬP NHẬT BÀI VIẾT
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_capnhat'])) {
     $tieude = trim($_POST['tieude']);
     $tomtat = trim($_POST['tomtat']);
@@ -51,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_capnhat'])) {
     $macm = $_POST['macm'];
     $duongDanAnh = $baiViet['HinhAnh']; // Mặc định giữ ảnh cũ
 
-    // Nếu người dùng chọn ảnh mới thì mới update ảnh mới
+    
     if (isset($_FILES['hinhanh']) && $_FILES['hinhanh']['error'] == 0) {
         $thuMucUpload = 'upload/';
         if (!is_dir($thuMucUpload)) {
@@ -65,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_capnhat'])) {
 
     if (!empty($tieude) && !empty($noidung) && !empty($macm)) {
         try {
-            // BTV sửa bài xong sẽ chuyển về 'ChoDuyet', Admin sửa thì giữ nguyên
+         
             $trangThaiMoi = ($vaiTro == 'BienTapVien') ? 'ChoDuyet' : $baiViet['TrangThai'];
 
             $sqlUp = "UPDATE BaiViet 

@@ -2,7 +2,6 @@
 session_start();
 require 'connect.php';
 
-// Chỉ cho phép Quản trị viên truy cập
 if (!isset($_SESSION['MaND']) || $_SESSION['VaiTro'] != 'QuanTriVien') {
     header("Location: admin.php");
     exit();
@@ -10,7 +9,7 @@ if (!isset($_SESSION['MaND']) || $_SESSION['VaiTro'] != 'QuanTriVien') {
 
 $thongBao = '';
 
-// XỬ LÝ XÓA BÌNH LUẬN
+
 if (isset($_GET['action']) && $_GET['action'] == 'xoa' && isset($_GET['id'])) {
     $maBL_Xoa = $_GET['id'];
     try {
@@ -24,7 +23,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'xoa' && isset($_GET['id'])) {
     }
 }
 
-// LẤY DANH SÁCH BÌNH LUẬN (Kết nối bảng BinhLuan, NguoiDung và BaiViet để lấy tên bài và tên người bình luận)
+
 $sql = "SELECT BinhLuan.*, NguoiDung.HoTen, BaiViet.TieuDe 
         FROM BinhLuan 
         JOIN NguoiDung ON BinhLuan.MaND = NguoiDung.MaND 

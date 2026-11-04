@@ -1,13 +1,13 @@
 <?php
 session_start();
-require 'connect.php'; // Gọi file kết nối PDO
+require 'connect.php'; 
 
-// 1. Lấy danh sách chuyên mục từ Database cho Header
+
 $sqlCM = "SELECT * FROM ChuyenMuc";
 $stmtCM = $pdo->query($sqlCM);
 $danhSachCM = $stmtCM->fetchAll();
 
-// Bắt buộc phải đăng nhập mới được xem bài viết đã lưu
+
 if (!isset($_SESSION['MaND'])) {
     header("Location: login.php");
     exit();
@@ -15,7 +15,7 @@ if (!isset($_SESSION['MaND'])) {
 
 $maND = $_SESSION['MaND'];
 
-// 2. Lấy danh sách các bài viết đã lưu từ bảng YeuThich
+
 $sql = "SELECT bv.*, cm.TenCM, yt.NgayLuu 
         FROM YeuThich yt 
         JOIN BaiViet bv ON yt.MaBV = bv.MaBV 
@@ -60,7 +60,7 @@ $danhSachDaLuu = $stmt->fetchAll();
             padding-right: 15px;
         }
 
-        /* CSS LOGO STYLING PHONG CÁCH CAFEBIZ */
+       
         .brand-logo {
             display: inline-flex;
             flex-direction: column;
@@ -105,7 +105,7 @@ $danhSachDaLuu = $stmt->fetchAll();
             margin-top: 3px;
         }
 
-        /* TẦNG 2: MENU CHUYÊN MỤC (NỀN XANH LÁ) */
+       
         .header-menu-bar {
             background-color: #9f258d;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -145,12 +145,12 @@ $danhSachDaLuu = $stmt->fetchAll();
 </head>
 <body class="bg-light">
 
-    <!-- ==================== HEADER 2 TẦNG ĐỒNG BỘ ==================== -->
+    
     <header class="sticky-top mb-4">
-        <!-- TẦNG 1: LOGO STYLING CAFEBIZ + TÌM KIẾM + MENU TÀI KHOẢN -->
+       
         <div class="header-top">
             <div class="container d-flex align-items-center justify-content-between">
-                <!-- Logo bên trái phong cách CafeBiz -->
+                
                 <a href="index.php" class="brand-logo">
                     <div class="brand-main">
                         <span class="brand-c">T</span><span class="brand-text-red">an</span><span class="brand-text-dark">Tu</span>
@@ -158,14 +158,14 @@ $danhSachDaLuu = $stmt->fetchAll();
                     <div class="brand-sub">Tin Tức</div>
                 </a>
                 
-                <!-- Cụm Tìm kiếm & Menu tài khoản bên phải -->
+               
                 <div class="d-flex align-items-center gap-3">
                     <form class="d-flex" action="timkiem.php" method="GET">
                         <input class="form-control form-control-sm search-input-pill" type="search" name="tukhoa" placeholder="Nhập tin tức cần tìm..." required>
                         <button class="btn btn-outline-success btn-sm search-btn-pill" type="submit">🔍</button>
                     </form>
                     
-                    <!-- MENU SỔ XUỐNG 3 GẠCH -->
+                  
                     <div class="dropdown">
                         <button class="btn btn-outline-secondary btn-sm dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <span class="fs-5 lh-1">☰</span>
@@ -201,7 +201,7 @@ $danhSachDaLuu = $stmt->fetchAll();
             </div>
         </div>
 
-        <!-- TẦNG 2: THANH MENU CHUYÊN MỤC -->
+       
         <nav class="header-menu-bar">
             <div class="container">
                 <ul class="category-nav">
@@ -220,7 +220,7 @@ $danhSachDaLuu = $stmt->fetchAll();
         </nav>
     </header>
 
-    <!-- DANH SÁCH BÀI VIẾT ĐÃ LƯU -->
+  
     <div class="container my-4">
         <h4 class="fw-bold text-danger mb-4">❤️ DANH SÁCH BÀI VIẾT ĐÃ LƯU</h4>
 

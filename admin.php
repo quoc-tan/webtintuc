@@ -2,19 +2,19 @@
 session_start();
 require 'connect.php';
 
-// Kiểm tra quyền Admin
+
 if (!isset($_SESSION['MaND']) || $_SESSION['VaiTro'] !== 'QuanTriVien') {
     header("Location: index.php");
     exit();
 }
 
-// Lấy số lượng thống kê cho Dashboard
+
 $countCM = $pdo->query("SELECT COUNT(*) FROM ChuyenMuc")->fetchColumn();
 $countBV = $pdo->query("SELECT COUNT(*) FROM BaiViet")->fetchColumn();
 $countND = $pdo->query("SELECT COUNT(*) FROM NguoiDung")->fetchColumn();
 $countBL = $pdo->query("SELECT COUNT(*) FROM BinhLuan")->fetchColumn();
 
-// Lấy 5 bài viết mới nhất để hiển thị bảng theo dõi nhanh
+
 $stmtRecent = $pdo->query("SELECT bv.MaBV, bv.TieuDe, bv.NgayTao, cm.TenCM 
                           FROM BaiViet bv 
                           LEFT JOIN ChuyenMuc cm ON bv.MaCM = cm.MaCM 
@@ -44,7 +44,7 @@ $recentArticles = $stmtRecent->fetchAll();
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        /* Sidebar bên trái */
+       
         .sidebar {
             width: var(--sidebar-width);
             height: 100vh;
@@ -88,13 +88,13 @@ $recentArticles = $stmtRecent->fetchAll();
             color: #ffffff;
         }
 
-        /* Phần nội dung chính */
+     
         .main-content {
             margin-left: var(--sidebar-width);
             padding: 30px;
         }
 
-        /* Top Bar */
+      
         .top-navbar {
             background: #ffffff;
             border-radius: 12px;
@@ -103,7 +103,7 @@ $recentArticles = $stmtRecent->fetchAll();
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
-        /* Stat Cards */
+       
         .stat-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
@@ -136,7 +136,7 @@ $recentArticles = $stmtRecent->fetchAll();
 </head>
 <body>
 
-    <!-- SIDEBAR ĐIỀU HƯỚNG BÊN TRÁI -->
+    
     <aside class="sidebar">
         <div class="sidebar-brand d-flex align-items-center gap-2">
             <span class="fs-4">⚙️</span> Quản Trị
@@ -148,7 +148,7 @@ $recentArticles = $stmtRecent->fetchAll();
                     <span>📊</span> Tổng quan
                 </a>
             </li>
-            <!-- Đã sửa thành adminchuyenmuc.php -->
+           
             <li>
                 <a href="adminchuyenmuc.php" class="nav-link">
                     <span>📁</span> Chuyên mục
@@ -159,7 +159,7 @@ $recentArticles = $stmtRecent->fetchAll();
                     <span>📝</span> Bài viết
                 </a>
             </li>
-            <!-- Đã sửa thành admin_taikhoan.php -->
+        
             <li>
                 <a href="admin_taikhoan.php" class="nav-link">
                     <span>👥</span> Người dùng
@@ -183,10 +183,10 @@ $recentArticles = $stmtRecent->fetchAll();
         </ul>
     </aside>
 
-    <!-- NỘI DUNG CHÍNH (MAIN CONTENT) -->
+   
     <main class="main-content">
         
-        <!-- TOPBAR THÔNG TIN TÀI KHOẢN -->
+    
         <div class="top-navbar d-flex justify-content-between align-items-center">
             <div>
                 <h4 class="fw-bold mb-0 text-dark">Bảng điều khiển</h4>
@@ -199,9 +199,9 @@ $recentArticles = $stmtRecent->fetchAll();
             </div>
         </div>
 
-        <!-- CÁC THẺ THỐNG KÊ TỐI GIẢN (STAT CARDS) -->
+        
         <div class="row g-4 mb-4">
-            <!-- Chuyên mục -->
+         
             <div class="col-xl-3 col-sm-6">
                 <a href="adminchuyenmuc.php" class="text-decoration-none">
                     <div class="stat-card d-flex align-items-center justify-content-between">
@@ -214,7 +214,7 @@ $recentArticles = $stmtRecent->fetchAll();
                 </a>
             </div>
 
-            <!-- Bài viết -->
+          
             <div class="col-xl-3 col-sm-6">
                 <a href="admin_baiviet.php" class="text-decoration-none">
                     <div class="stat-card d-flex align-items-center justify-content-between">
@@ -227,7 +227,7 @@ $recentArticles = $stmtRecent->fetchAll();
                 </a>
             </div>
 
-            <!-- Người dùng -->
+        
             <div class="col-xl-3 col-sm-6">
                 <a href="admin_taikhoan.php" class="text-decoration-none">
                     <div class="stat-card d-flex align-items-center justify-content-between">
@@ -240,7 +240,7 @@ $recentArticles = $stmtRecent->fetchAll();
                 </a>
             </div>
 
-            <!-- Bình luận -->
+         
             <div class="col-xl-3 col-sm-6">
                 <a href="admin_binhluan.php" class="text-decoration-none">
                     <div class="stat-card d-flex align-items-center justify-content-between">
@@ -254,7 +254,6 @@ $recentArticles = $stmtRecent->fetchAll();
             </div>
         </div>
 
-        <!-- BẢNG BÀI VIẾT MỚI ĐĂNG -->
         <div class="table-custom p-4 bg-white">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h5 class="fw-bold text-dark mb-0">📰 Bài viết mới cập nhật</h5>

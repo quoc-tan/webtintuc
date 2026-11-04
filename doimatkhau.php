@@ -2,12 +2,12 @@
 session_start();
 require 'connect.php';
 
-// 1. Lấy danh sách chuyên mục từ Database cho Header
+
 $sqlCM = "SELECT * FROM ChuyenMuc";
 $stmtCM = $pdo->query($sqlCM);
 $danhSachCM = $stmtCM->fetchAll();
 
-// Bắt buộc phải đăng nhập mới được đổi mật khẩu
+
 if (!isset($_SESSION['MaND'])) {
     header("Location: login.php");
     exit();
@@ -26,13 +26,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_doimk'])) {
     } elseif ($matKhauMoi !== $xacNhanMK) {
         $thongBao = "<div class='alert alert-danger'>Mật khẩu mới và xác nhận mật khẩu không trùng khớp!</div>";
     } else {
-        // Kiểm tra mật khẩu hiện tại trong CSDL
+       
         $stmt = $pdo->prepare("SELECT MatKhau FROM NguoiDung WHERE MaND = :mand");
         $stmt->execute(['mand' => $maND]);
         $user = $stmt->fetch();
 
         if ($user && $matKhauCu === $user['MatKhau']) {
-            // Cập nhật mật khẩu mới vào cơ sở dữ liệu
+         
             $stmtUp = $pdo->prepare("UPDATE NguoiDung SET MatKhau = :matkhaumoi WHERE MaND = :mand");
             $stmtUp->execute(['matkhaumoi' => $matKhauMoi, 'mand' => $maND]);
             $thongBao = "<div class='alert alert-success'>🎉 Đổi mật khẩu thành công! Mật khẩu mới đã được cập nhật.</div>";
@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_doimk'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đổi Mật Khẩu - Website Tin Tức</title>
-    <!-- Nhúng Bootstrap 5 CSS & JS -->
+   
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_doimk'])) {
             overflow-x: hidden;
         }
 
-        /* TẦNG 1: HEADER TRÊN (NỀN TRẮNG) */
+        
         .header-top {
             background-color: #ffffff;
             border-bottom: 1px solid #e5e5e5;
@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_doimk'])) {
             padding-right: 15px;
         }
 
-        /* CSS LOGO STYLING PHONG CÁCH CAFEBIZ */
+      
         .brand-logo {
             display: inline-flex;
             flex-direction: column;
@@ -121,7 +121,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_doimk'])) {
             margin-top: 3px;
         }
 
-        /* TẦNG 2: MENU CHUYÊN MỤC (NỀN TÍM) */
+        
         .header-menu-bar {
             background-color: #8e24aa;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -150,7 +150,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_doimk'])) {
             color: #fff !important;
         }
 
-        /* CUSTOM KHUNG MÀU TÍM CHO TRANG ĐỔI MẬT KHẨU */
+     
         .bg-purple {
             background-color: #8e24aa !important;
         }
@@ -167,12 +167,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_doimk'])) {
 </head>
 <body class="bg-light">
 
-    <!-- ==================== HEADER 2 TẦNG ĐỒNG BỘ ==================== -->
+    
     <header class="sticky-top mb-4">
-        <!-- TẦNG 1: LOGO STYLING CAFEBIZ + TÌM KIẾM + MENU TÀI KHOẢN -->
+      
         <div class="header-top">
             <div class="container d-flex align-items-center justify-content-between">
-                <!-- Logo bên trái phong cách CafeBiz -->
+               
                 <a href="index.php" class="brand-logo">
                     <div class="brand-main">
                         <span class="brand-c">T</span><span class="brand-text-red">an</span><span class="brand-text-dark">Tu</span>
@@ -180,14 +180,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_doimk'])) {
                     <div class="brand-sub">Tin Tức</div>
                 </a>
                 
-                <!-- Cụm Tìm kiếm & Menu tài khoản bên phải -->
+             
                 <div class="d-flex align-items-center gap-3">
                     <form class="d-flex" action="timkiem.php" method="GET">
                         <input class="form-control form-control-sm search-input-pill" type="search" name="tukhoa" placeholder="Nhập tin tức cần tìm..." required>
                         <button class="btn btn-outline-success btn-sm search-btn-pill" type="submit">🔍</button>
                     </form>
                     
-                    <!-- MENU SỔ XUỐNG 3 GẠCH -->
+                    
                     <div class="dropdown">
                         <button class="btn btn-outline-secondary btn-sm dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <span class="fs-5 lh-1">☰</span>
@@ -223,7 +223,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_doimk'])) {
             </div>
         </div>
 
-        <!-- TẦNG 2: THANH MENU CHUYÊN MỤC -->
+      
         <nav class="header-menu-bar">
             <div class="container">
                 <ul class="category-nav">
@@ -242,7 +242,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['btn_doimk'])) {
         </nav>
     </header>
 
-    <!-- FORM ĐỔI MẬT KHẨU (ĐÃ SỬA SANG MÀU TÍM) -->
+ 
     <div class="container my-5" style="max-width: 480px;">
         <div class="card shadow-sm border-0">
             <div class="card-header bg-purple text-white fw-bold text-center py-3">

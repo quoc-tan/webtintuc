@@ -2,7 +2,7 @@
 session_start();
 require 'connect.php';
 
-// ĐÃ SỬA: CHỈ CHO PHÉP QUẢN TRỊ VIÊN VÀO TRANG NÀY
+
 if (!isset($_SESSION['MaND']) || $_SESSION['VaiTro'] != 'QuanTriVien') {
     header("Location: admin.php");
     exit();
@@ -10,7 +10,7 @@ if (!isset($_SESSION['MaND']) || $_SESSION['VaiTro'] != 'QuanTriVien') {
 
 $thongBao = '';
 
-// 1. XỬ LÝ THÊM CHUYÊN MỤC MỚI
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['them_cm'])) {
     $maCM = trim($_POST['macm']);
     $tenCM = trim($_POST['tencm']);
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['them_cm'])) {
     }
 }
 
-// 2. XỬ LÝ XÓA CHUYÊN MỤC
+
 if (isset($_GET['action']) && $_GET['action'] == 'xoa' && isset($_GET['id'])) {
     $maCM_Xoa = $_GET['id'];
     try {
@@ -44,7 +44,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'xoa' && isset($_GET['id'])) {
     }
 }
 
-// 3. LẤY DANH SÁCH CHUYÊN MỤC HIỂN THỊ RA BẢNG
+
 $sql = "SELECT * FROM ChuyenMuc ORDER BY MaCM ASC";
 $stmt = $pdo->query($sql);
 $danhSachCM = $stmt->fetchAll();

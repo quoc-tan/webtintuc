@@ -1,8 +1,8 @@
 <?php
 session_start();
-require 'connect.php'; // Gọi file kết nối PDO
+require 'connect.php'; 
 
-// 1. Lấy danh sách chuyên mục từ Database cho Header
+
 $sqlCM = "SELECT * FROM ChuyenMuc";
 $stmtCM = $pdo->query($sqlCM);
 $danhSachCM = $stmtCM->fetchAll();
@@ -13,26 +13,26 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $tenDN = trim($_POST['tendn']);
     $matKhau = trim($_POST['matkhau']);
 
-    // Truy vấn tìm tài khoản trong CSDL
+   
     $sql = "SELECT * FROM NguoiDung WHERE TenDN = :tendn";
     $stmt = $pdo->prepare($sql);
     $stmt->execute(['tendn' => $tenDN]);
     $user = $stmt->fetch();
 
-    // Nếu tìm thấy tài khoản
+   
     if ($user) {
-        // So sánh mật khẩu
+       
         if ($matKhau == $user['MatKhau']) {
-            // Đăng nhập thành công, lưu thông tin vào Session
+          
             $_SESSION['MaND'] = $user['MaND'];
             $_SESSION['HoTen'] = $user['HoTen'];
             $_SESSION['VaiTro'] = $user['VaiTro'];
 
-            // Kiểm tra phân quyền để chuyển hướng
+          
             if ($user['VaiTro'] == 'QuanTriVien' || $user['VaiTro'] == 'BienTapVien') {
-                header("Location: admin.php"); // Chuyển vào trang quản trị
+                header("Location: admin.php"); 
             } else {
-                header("Location: index.php"); // Thành viên thì về trang chủ
+                header("Location: index.php"); 
             }
             exit();
         } else {
@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng nhập - Website Tin Tức</title>
-    <!-- Nhúng Bootstrap 5 CSS & JS -->
+   
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             overflow-x: hidden;
         }
 
-        /* TẦNG 1: HEADER TRÊN (NỀN TRẮNG) */
+      
         .header-top {
             background-color: #ffffff;
             border-bottom: 1px solid #e5e5e5;
@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             padding-right: 15px;
         }
 
-        /* CSS LOGO STYLING PHONG CÁCH CAFEBIZ */
+      
         .brand-logo {
             display: inline-flex;
             flex-direction: column;
@@ -122,7 +122,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             margin-top: 3px;
         }
 
-        /* TẦNG 2: MENU CHUYÊN MỤC (NỀN TÍM) */
+       
         .header-menu-bar {
             background-color: #87259f;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -171,12 +171,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body class="bg-light">
 
-    <!-- ==================== HEADER 2 TẦNG ĐỒNG BỘ ==================== -->
+  
     <header class="sticky-top mb-4">
-        <!-- TẦNG 1: LOGO STYLING CAFEBIZ + TÌM KIẾM + MENU TÀI KHOẢN -->
+       
         <div class="header-top">
             <div class="container d-flex align-items-center justify-content-between">
-                <!-- Logo bên trái phong cách CafeBiz -->
+              
                 <a href="index.php" class="brand-logo">
                     <div class="brand-main">
                         <span class="brand-c">T</span><span class="brand-text-red">an</span><span class="brand-text-dark">Tu</span>
@@ -184,14 +184,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <div class="brand-sub">Tin Tức</div>
                 </a>
                 
-                <!-- Cụm Tìm kiếm & Menu tài khoản bên phải -->
+             
                 <div class="d-flex align-items-center gap-3">
                     <form class="d-flex" action="timkiem.php" method="GET">
                         <input class="form-control form-control-sm search-input-pill" type="search" name="tukhoa" placeholder="Nhập tin tức cần tìm..." required>
                         <button class="btn btn-outline-success btn-sm search-btn-pill" type="submit">🔍</button>
                     </form>
                     
-                    <!-- MENU SỔ XUỐNG 3 GẠCH -->
+                  
                     <div class="dropdown">
                         <button class="btn btn-outline-secondary btn-sm dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <span class="fs-5 lh-1">☰</span>
@@ -227,7 +227,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </div>
         </div>
 
-        <!-- TẦNG 2: THANH MENU CHUYÊN MỤC -->
+     
         <nav class="header-menu-bar">
             <div class="container">
                 <ul class="category-nav">
@@ -246,7 +246,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </nav>
     </header>
 
-    <!-- FORM ĐĂNG NHẬP -->
+  
     <div class="container my-5">
         <div class="row justify-content-center">
             <div class="col-md-5 col-lg-4">

@@ -2,17 +2,13 @@
 session_start();
 require 'connect.php';
 
-// 1. Lấy danh sách chuyên mục từ Database cho Header
 $sqlCM = "SELECT * FROM ChuyenMuc";
 $stmtCM = $pdo->query($sqlCM);
 $danhSachCM = $stmtCM->fetchAll();
-
-// 2. Xử lý tìm kiếm
 $tuKhoa = isset($_GET['tukhoa']) ? trim($_GET['tukhoa']) : '';
 $danhSachBaiViet = [];
 
 if (!empty($tuKhoa)) {
-    // Tìm kiếm bài viết theo Tiêu đề hoặc Tóm tắt có chứa từ khóa
     $sql = "SELECT bv.*, cm.TenCM 
             FROM BaiViet bv 
             LEFT JOIN ChuyenMuc cm ON bv.MaCM = cm.MaCM 
@@ -44,7 +40,7 @@ if (!empty($tuKhoa)) {
             overflow-x: hidden;
         }
 
-        /* TẦNG 1: HEADER TRÊN (NỀN TRẮNG) */
+     
         .header-top {
             background-color: #ffffff;
             border-bottom: 1px solid #e5e5e5;
@@ -61,7 +57,7 @@ if (!empty($tuKhoa)) {
             padding-right: 15px;
         }
 
-        /* CSS LOGO STYLING PHONG CÁCH CAFEBIZ */
+       
         .brand-logo {
             display: inline-flex;
             flex-direction: column;
@@ -106,7 +102,7 @@ if (!empty($tuKhoa)) {
             margin-top: 3px;
         }
 
-        /* TẦNG 2: MENU CHUYÊN MỤC (NỀN XANH LÁ) */
+     
         .header-menu-bar {
             background-color: #70259f;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -156,7 +152,7 @@ if (!empty($tuKhoa)) {
 </head>
 <body class="bg-light">
 
-    <!-- ==================== HEADER 2 TẦNG ĐỒNG BỘ ==================== -->
+   
     <header class="sticky-top">
         <div class="header-top">
             <div class="container d-flex align-items-center justify-content-between">
@@ -168,14 +164,14 @@ if (!empty($tuKhoa)) {
                     <div class="brand-sub">Tin Tức</div>
                 </a>
                 
-                <!-- Cụm Tìm kiếm & Menu tài khoản bên phải -->
+              
                 <div class="d-flex align-items-center gap-3">
                     <form class="d-flex" action="timkiem.php" method="GET">
                         <input class="form-control form-control-sm search-input-pill" type="search" name="tukhoa" value="<?= htmlspecialchars($tuKhoa) ?>" placeholder="Nhập tin tức cần tìm..." required>
                         <button class="btn btn-outline-success btn-sm search-btn-pill" type="submit">🔍</button>
                     </form>
                     
-                    <!-- MENU SỔ XUỐNG 3 GẠCH -->
+                  
                     <div class="dropdown">
                         <button class="btn btn-outline-secondary btn-sm dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <span class="fs-5 lh-1">☰</span>
@@ -211,7 +207,7 @@ if (!empty($tuKhoa)) {
             </div>
         </div>
 
-        <!-- TẦNG 2: MENU CHUYÊN MỤC -->
+      
         <nav class="header-menu-bar">
             <div class="container">
                 <ul class="category-nav">
@@ -230,7 +226,7 @@ if (!empty($tuKhoa)) {
         </nav>
     </header>
 
-    <!-- KHU VỰC HIỂN THỊ KẾT QUẢ TÌM KIẾM -->
+   
     <div class="container my-4" style="max-width: 900px;">
         <h4 class="fw-bold mb-4">🔍 Kết quả tìm kiếm cho: <span class="text-danger">"<?= htmlspecialchars($tuKhoa) ?>"</span></h4>
 
