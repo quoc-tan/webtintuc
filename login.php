@@ -19,11 +19,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $_SESSION['HoTen'] = $user['HoTen'];
             $_SESSION['VaiTro'] = $user['VaiTro'];
 
-            if ($user['VaiTro'] == 'QuanTriVien' || $user['VaiTro'] == 'BienTapVien') {
-                header("Location: admin.php"); 
-            } else {
-                header("Location: index.php"); 
-            }
+          if ($user['VaiTro'] == 'QuanTriVien') {
+    header("Location: admin.php"); 
+} elseif ($user['VaiTro'] == 'BienTapVien') {
+    header("Location: admin_baiviet.php"); 
+} else {
+    header("Location: index.php"); 
+}
             exit();
         } else {
             $thongBao = "Mật khẩu không chính xác!";

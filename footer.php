@@ -140,7 +140,7 @@
                     <div class="footer-title">CHI NHÁNH TỈNH BẠC LIÊU</div>
                     <div class="footer-info-item">
                         <span class="icon">📍</span>
-                        <span>LỘ XE, VĨNH LỘC A, HỒNG DÂN, BẠC LIÊ</span>
+                        <span>LỘ XE, VĨNH LỘC A, HỒNG DÂN, BẠC LIÊU</span>
                     </div>
                     <div class="footer-info-item">
                         <span class="icon">📞</span>
@@ -149,7 +149,7 @@
                 </div>
             </div>
 
-          <div class="col-lg-6 col-md-6 ps-lg-4 border-start-lg">
+          <div class="col-lg-5 offset-lg-1 col-md-6 ps-lg-5 ms-auto">
                 <div class="footer-title">CÔNG TY TNHHHTV TANTU</div>
                 
             
